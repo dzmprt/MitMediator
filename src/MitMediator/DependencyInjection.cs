@@ -51,15 +51,16 @@ public static class DependencyInjection
     private static IServiceCollection AddNotificationHandlers(this IServiceCollection services, Type[] allTypes)
     {
         var interfaceType = typeof(INotificationHandler<>);
-        var implementations = allTypes
-            .Where(t => t.GetInterfaces().Any(i => i.IsGenericType && i.GetGenericTypeDefinition() == interfaceType));
 
-        foreach (var implementation in implementations)
+        foreach (var implementation in allTypes)
         {
-            services = services.AddScoped(
-                implementation.GetInterfaces().Single(c =>
-                    c.IsGenericType && c.GetGenericTypeDefinition() == typeof(INotificationHandler<>)),
-                implementation);
+            foreach (var serviceType in implementation.GetInterfaces())
+            {
+                if (serviceType.IsGenericType && serviceType.GetGenericTypeDefinition() == interfaceType)
+                {
+                    services = services.AddScoped(serviceType, implementation);
+                }
+            }
         }
 
         return services;

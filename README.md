@@ -14,7 +14,8 @@ MitMediator
 - Custom handlers via `IRequestHandler<,>` and `IRequestHandler<>`
 - Supports both `ValueTask` (for modern, efficient handlers) and `Task` (for compatibility with MediatR-style handlers)
 - Enables middleware-style pipelines using `IPipelineBehavior<TRequest, TResponse>`. A pipeline behavior can be defined for all or specific request types.
-- Supports `INotificationHandler` with serial and parallel publishing
+- Supports serial and parallel notification publishing
+- Multiple handlers can process the same notification, and one class can implement `INotificationHandler<T>` for several notification types
 - Ordered execution of pipeline behaviors
 - Simple registration through `AddMitMediator()` or assembly scanning
 - Supports `IStreamRequestHandle` and `IStreamPipelineBehavior`
@@ -24,7 +25,7 @@ MitMediator
 ### Installation
 
 ```bash
-dotnet add package MitMediator -v 10.0.0
+dotnet add package MitMediator -v 10.0.1
 ```
 
 ### Example Usage
@@ -116,7 +117,7 @@ public class NotificationHandler : INotificationHandler<Notification>
 
 You can reuse your existing handlers with minimal modifications — just update the namespaces and registration calls
 
-1. Add the `MitMediator` package `dotnet add package MitMediator -v 10.0.0`
+1. Add the `MitMediator` package `dotnet add package MitMediator -v 10.0.1`
 2. In your request files, replace the namespace `MediatR` with `MitMediator`
 3. In your request handler files, replace the namespace `MediatR` with `MitMediator` (and`MitMediator.Tasks` for `Task` result)
 4. Update your dependency injection setup: replace `.AddMediatR(...)` with `.AddMitMediator()`

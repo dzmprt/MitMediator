@@ -11,4 +11,8 @@
         <ExcludeFromCodeCoverage>true</ExcludeFromCodeCoverage>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\src\MitMediator\MitMediator.csproj" />
+    </ItemGroup>
+
 </Project>
